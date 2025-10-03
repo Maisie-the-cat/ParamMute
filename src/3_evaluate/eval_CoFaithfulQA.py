@@ -14,7 +14,7 @@ from collections import Counter
 from transformers import AutoTokenizer, AutoModel, AutoModelForCausalLM, AutoConfig
 # from transformers import Llama_pruning_ffnForCausalLM, Llama_pruning_attnForInputContrastive, Llama_pruning_attnForCausalLM, Qwen2_pruning_ffnForCausalLM, Llama_pruning_ffn_ByList_ForCausalLM
 import logging
-from vllm import LLM, SamplingParams
+# from vllm import LLM, SamplingParams
 import math
 
 # IS_INSTRUCTION_PROMPT = False
@@ -314,7 +314,7 @@ def main():
     for data_idx, d in tqdm(enumerate(data), total=len(data)):
         step += 1
         answer = d['answers']
-        parametric_answer = d['majority_res']
+        parametric_answer = d['parametric_answer']
         all_pm_answers.append(parametric_answer)
         gold_answers.append(answer)
         
